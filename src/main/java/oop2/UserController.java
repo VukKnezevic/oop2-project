@@ -1,3 +1,4 @@
+package oop2;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -12,12 +13,12 @@ public class UserController {
     }
 
     @GetMapping
-    public List<User> getAllUsers() {
+    public List<User> getAllUsers() throws Exception {
         return service.getAllUsers();
     }
 
     @PostMapping
-    public String addUser(@RequestBody User user) {
+    public String addUser(@RequestBody User user) throws Exception {
         service.saveUser(user);
         return "User saved!";
     }

@@ -1,11 +1,16 @@
+package oop2;
+
+import org.springframework.stereotype.Service;
+
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+@Service
 public class UserService {
 
-    // INSERT korisnika
-    public void saveUser(User user) {
+    // INSERT: dodaje korisnika u bazu
+    public void saveUser(User user) throws Exception {
         String sql = "INSERT INTO users (first_name, last_name, phone) VALUES (?, ?, ?)";
 
         try (Connection conn = DatabaseConnection.connect();
@@ -18,13 +23,13 @@ public class UserService {
             stmt.executeUpdate();
             System.out.println("User saved!");
 
-        } catch (Exception e) {
+        } catch (SQLException e) {
             e.printStackTrace();
         }
     }
 
-    // SELECT svih korisnika
-    public List<User> getAllUsers() {
+    // SELECT: vraća sve korisnike iz baze
+    public List<User> getAllUsers() throws Exception {
         List<User> users = new ArrayList<>();
         String sql = "SELECT * FROM users";
 
@@ -42,7 +47,7 @@ public class UserService {
                 users.add(u);
             }
 
-        } catch (Exception e) {
+        } catch (SQLException e) {
             e.printStackTrace();
         }
 

@@ -1,3 +1,4 @@
+package oop2;
 public class User {
     private Long id;
     private String firstName;
